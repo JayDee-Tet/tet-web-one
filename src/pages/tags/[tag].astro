@@ -3,12 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
-  const allPosts = await getCollection('writing');
+  const allPosts = await getCollection('articles'); // ← was 'writing'
 
-  // Collect every unique tag across all posts
   const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags ?? []))];
 
-  // Build a page for each tag
   return allTags.map((tag) => ({
     params: { tag },
     props: {
@@ -29,7 +27,7 @@ const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf(
   <ul>
     {sorted.map((post) => (
       <li>
-        <a href={`/writing/${post.slug}`}>{post.data.title}</a>
+        <a href={`/articles/${post.id}`}>{post.data.title}</a>
         <time>{post.data.date.toLocaleDateString()}</time>
       </li>
     ))}
