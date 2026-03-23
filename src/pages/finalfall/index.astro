@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('finalfall');
+const sorted = allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="Final Fall" description="Novel updates for Final Fall.">
+  <h1>Final Fall</h1>
+
+  <ul>
+    {sorted.map((post) => (
+      <li>
+        <a href={`/finalfall/${post.id}`}>{post.data.title}</a>
+        <time>{post.data.date.toLocaleDateString()}</time>
+        <p>{post.data.description}</p>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

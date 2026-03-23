@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+// getStaticPaths tells Astro: "build a page for every post in this collection"
+export async function getStaticPaths() {
+  const updates = await getCollection('articles');
+  return updates.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render(); // renders the Markdown into HTML
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <articles>
+  <h1>{post.data.title}</h1>
+  <time>{post.data.date.toLocaleDateString()}</time>
+
+  {post.data.tags && (
+    <div class="tags">
+      {post.data.tags.map((tag) => (
+        <a href={`/tags/${tag}`} class="tag">{tag}</a>
+      ))}
+    </div>
+  )}
+
+  <Content />
+</articles>
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('writing');
+
+  // Collect every unique tag across all posts
+  const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags ?? []))];
+
+  // Build a page for each tag
+  return allTags.map((tag) => ({
+    params: { tag },
+    props: {
+      posts: allPosts.filter((post) => post.data.tags?.includes(tag)),
+    },
+  }));
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+const sorted = posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title={`Tagged: ${tag}`} description={`All posts tagged "${tag}"`}>
+  <h1>Tag: <em>{tag}</em></h1>
+  <p>{sorted.length} post{sorted.length !== 1 ? 's' : ''}</p>
+
+  <ul>
+    {sorted.map((post) => (
+      <li>
+        <a href={`/writing/${post.slug}`}>{post.data.title}</a>
+        <time>{post.data.date.toLocaleDateString()}</time>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

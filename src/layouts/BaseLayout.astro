@@ -1,0 +1,33 @@
+---
+// Everything between these --- marks is JavaScript that runs on the server
+// Props are data you pass in from the page that uses this layout
+const { title, description } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | Your Name</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/finalfall">Final Fall</a>
+      <a href="/articles">Articles</a>
+      <a href="/projects">Code</a>
+    </nav>
+
+    <main>
+      <slot />
+      <!-- slot is a placeholder — the page's content gets injected here -->
+    </main>
+
+    <footer>
+      <p>Tetra Seiya {new Date().getFullYear()}</p>
+    </footer>
+  </body>
+</html>
